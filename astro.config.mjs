@@ -31,7 +31,6 @@ export default defineConfig({
 				// Cloudflare Email Sending; the sender must be on a domain onboarded under Email Service.
 				cloudflareEmail({
 					from: { email: "cms@mail.jaysonknight.com", name: "JK.com Blog" },
-					replyTo: "jayson.knight@jaysonknight.com",
 				}),
 				// Native plugins: they need React admin pages, Astro renderers, or direct runtime access.
 				aiSearch(),
