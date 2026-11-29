@@ -38,3 +38,6 @@ scripts/wayback/data/audit.json
 scripts/wayback/data/out/
 scripts/wayback/data/index.json
 scripts/wayback/data/recoverable2.json
+
+# Archived comment import: inputs (copied snapshots) and outputs
+scripts/wayback/data/comments/
