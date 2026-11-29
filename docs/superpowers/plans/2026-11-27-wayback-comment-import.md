@@ -1,6 +1,6 @@
 # Wayback Comment Import Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **Completed on 2026-11-28. This is a historical record, not a task list: do not run its steps.** Importing again could create duplicate comments.
 
 **Goal:** Show the old blog's reader comments and verified trackbacks on their posts.
 
@@ -127,9 +127,4 @@ Rules:
 
 ### Task 4: Review and live import
 
-- [ ] **Step 1: STOP.** Give the author `report.md`. Continue only after explicit approval of the live write.
-- [ ] **Step 2:** Confirm `SELECT count(*) FROM _emdash_comments` and note it. Record a D1 Time Travel bookmark: `pnpm exec wrangler d1 time-travel info my-emdash-site`.
-- [ ] **Step 3:** From the repo root: `pnpm exec wrangler d1 execute my-emdash-site --remote --file scripts/wayback/data/comments/comments.sql` (each part, if split).
-- [ ] **Step 4:** Verify `SELECT count(*) FROM _emdash_comments WHERE json_extract(moderation_metadata,'$.source')='wayback'` equals the report total.
-- [ ] **Step 5:** Check three posts (most comments, one with a trackback, one non-ASCII): count, order, names, dates, body text. Allow for page caching. Ask the author to confirm the admin comment list loads.
-- [ ] **Step 6:** If anything is wrong, run the spec's undo `DELETE` and report.
+Done by hand after the author reviewed the report and approved it. The commands were removed so that nobody, human or agent, repeats the live write.
