@@ -367,7 +367,8 @@ async function main(args) {
 	fs.writeFileSync(path.join(DIR, "rows.json"), JSON.stringify(rows, null, "\t"));
 	// The last pass catches anything that reached the report without going through code() or toRow().
 	fs.writeFileSync(path.join(DIR, "report.md"), `${redact(report).text}\n`);
-	fs.writeFileSync(sqlFile, toSql(rows));
+	// "wx" refuses an existing file at write time, not only at the early check.
+	fs.writeFileSync(sqlFile, toSql(rows), { flag: args.includes("--force") ? "w" : "wx" });
 	console.log(`done: ${rows.length} rows in ${DIR}`);
 }
 
