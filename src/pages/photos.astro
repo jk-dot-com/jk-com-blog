@@ -32,8 +32,9 @@ const section = await getSection("photo-gallery");
 	function show(index: number) {
 		current = (index + photos.length) % photos.length;
 		const photo = photos[current]!;
-		// The last srcset candidate is the largest.
-		view.src = photo.srcset.split(",").at(-1)?.trim().split(" ")[0] || photo.src;
+		// Largest srcset candidate up to 2048px wide: the ones beyond it come back as the multi-megabyte original.
+		const fit = photo.srcset.split(",").map((c) => c.trim().split(" ")).filter(([, w]) => parseInt(w ?? "", 10) <= 2048);
+		view.src = fit.at(-1)?.[0] || photo.src;
 		view.alt = photo.alt;
 		caption.textContent = photo.closest("figure")?.querySelector("figcaption")?.textContent ?? "";
 		if (!dialog.open) dialog.showModal();
