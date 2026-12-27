@@ -16,7 +16,7 @@ const slug = decodeSlug(Astro.params.slug);
 const term = slug ? await getTerm("category", slug, { includeCounts: true }) : null;
 
 if (!term) {
-	return Astro.redirect("/404");
+	return Astro.rewrite("/404");
 }
 
 const page = pageFromUrl(Astro.url);
