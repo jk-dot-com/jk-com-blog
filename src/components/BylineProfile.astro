@@ -1,0 +1,92 @@
+---
+import type { BylineSummary } from "emdash";
+import { avatarSrc } from "../utils/byline";
+
+interface Props {
+	byline: BylineSummary;
+}
+const { byline } = Astro.props;
+const field = (slug: string) => {
+	const value = byline.customFields?.[slug];
+	return typeof value === "string" && value ? value : undefined;
+};
+const jobTitle = field("job_title");
+const company = field("company");
+const companyUrl = field("company_url");
+const location = field("location");
+const links = [
+	["Website", byline.websiteUrl],
+	["GitHub", field("github_url")],
+	["LinkedIn", field("linkedin_url")],
+	["Bloqr", field("bloqr_url")],
+].filter((link): link is [string, string] => /^https:\/\//.test(link[1] ?? ""));
+const avatar = avatarSrc(byline);
+---
+
+<section class="profile" aria-label={`About ${byline.displayName}`}>
+	{avatar && <img src={avatar} alt="" width="96" height="96" class="profile-avatar" />}
+	<div>
+		<p class="profile-name">{byline.displayName}</p>
+		{
+			(jobTitle || company) && (
+				<p class="profile-meta">
+					{jobTitle}
+					{jobTitle && company && " · "}
+					{company && (companyUrl?.startsWith("https://") ? <a href={companyUrl}>{company}</a> : company)}
+				</p>
+			)
+		}
+		{location && <p class="profile-meta">{location}</p>}
+		{byline.bio && <p class="profile-bio">{byline.bio}</p>}
+		{
+			links.length > 0 && (
+				<ul class="profile-links">
+					{links.map(([label, href]) => (
+						<li>
+							<a href={href} rel="me noopener">{label}</a>
+						</li>
+					))}
+				</ul>
+			)
+		}
+	</div>
+</section>
+
+<style>
+	.profile {
+		display: flex;
+		gap: var(--spacing-6);
+		align-items: flex-start;
+		margin-bottom: var(--spacing-8);
+		padding-bottom: var(--spacing-8);
+		border-bottom: 1px solid var(--color-border);
+	}
+	.profile-avatar {
+		width: 96px;
+		height: 96px;
+		border-radius: 50%;
+		object-fit: cover;
+		flex-shrink: 0;
+	}
+	.profile-name {
+		font-family: var(--font-heading);
+		font-size: var(--font-size-xl);
+	}
+	.profile-meta {
+		color: var(--color-muted);
+		font-size: var(--font-size-sm);
+	}
+	.profile-bio {
+		margin-top: var(--spacing-4);
+	}
+	.profile-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-4);
+		margin-top: var(--spacing-4);
+		padding: 0;
+		list-style: none;
+		font-family: var(--font-mono);
+		font-size: var(--font-size-sm);
+	}
+</style>

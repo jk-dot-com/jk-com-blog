@@ -1195,5 +1195,12 @@
 /category /posts 301
 /tag /posts 301
 /archives /posts 301
+/rss /rss.xml 301
+/rss/ /rss.xml 301
+/feed/atom/ /rss.xml 301
+/feed/json/ /rss.xml 301
+/comments/feed/ /rss.xml 301
+/category/uncategorized/ /posts 301
 # Dynamic rules must stay after the static ones.
 /archives/:year /posts 301
+/:year/:month/:day/:slug/feed/ /rss.xml 301

@@ -1,7 +1,8 @@
 ---
-import { getEmDashEntry, decodeSlug } from "emdash";
+import { getEmDashEntry, getBylineBySlug, decodeSlug } from "emdash";
 import { PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
+import BylineProfile from "../../components/BylineProfile.astro";
 import { descriptionFromText, plainTextOf } from "../../utils/description";
 
 const slug = decodeSlug(Astro.params.slug);
@@ -17,6 +18,9 @@ if (!page) {
 }
 
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+// A page whose slug matches a byline is that author's profile page.
+const byline = await getBylineBySlug(slug);
 ---
 
 <Base
@@ -28,6 +32,8 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 		<header class="page-header">
 			<h1 class="page-title" {...page.edit.title}>{page.data.title}</h1>
 		</header>
+
+		{byline && !byline.isGuest && <BylineProfile byline={byline} />}
 
 		<div class="page-content">
 			<PortableText value={page.data.content} />
