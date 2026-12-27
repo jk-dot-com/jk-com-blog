@@ -1176,3 +1176,31 @@
 /wp-sitemap.xml /sitemap.xml 301
 /post-sitemap.xml /sitemap-posts.xml 301
 /page-sitemap.xml /sitemap-pages.xml 301
+
+# WordPress URLs reported by Search Console. These run before the Worker, so they also pre-empt the
+# /[year]/[month]/[day]/[slug] redirect rule, which otherwise swallows nested category paths.
+/category/technology/networking /category/networking 301
+/category/technology/networking/ /category/networking 301
+/category/technology/networking/adguard /category/adguard 301
+/category/technology/networking/adguard/ /category/adguard 301
+/category/technology/networking/cloudflare /category/cloudflare 301
+/category/technology/networking/cloudflare/ /category/cloudflare 301
+/category/technology/networking/zero-trust /category/zero-trust 301
+/category/technology/networking/zero-trust/ /category/zero-trust 301
+/category/technology/open-source /category/technology 301
+/category/technology/open-source/ /category/technology 301
+/tag/net /category/net 301
+/about-me /pages/about-me 301
+/about-me/ /pages/about-me 301
+/category /posts 301
+/tag /posts 301
+/archives /posts 301
+/rss /rss.xml 301
+/rss/ /rss.xml 301
+/feed/atom/ /rss.xml 301
+/feed/json/ /rss.xml 301
+/comments/feed/ /rss.xml 301
+/category/uncategorized/ /posts 301
+# Dynamic rules must stay after the static ones.
+/archives/:year /posts 301
+/:year/:month/:day/:slug/feed/ /rss.xml 301

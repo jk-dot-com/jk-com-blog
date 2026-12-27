@@ -150,3 +150,18 @@ body {
 		transform: none;
 	}
 }
+
+/* Author names link to the author's profile page. */
+.article-meta-byline a,
+a.byline-name,
+a.featured-byline-name {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-color: var(--color-border);
+	text-underline-offset: 3px;
+}
+.article-meta-byline a:hover,
+a.byline-name:hover,
+a.featured-byline-name:hover {
+	text-decoration-color: currentColor;
+}

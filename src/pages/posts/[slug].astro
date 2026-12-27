@@ -1,4 +1,5 @@
 ---
+import { avatarSrc, bylineHref } from "../../utils/byline";
 import {
 	getEmDashEntry,
 	getEmDashCollection,
@@ -16,6 +17,7 @@ import { Comments, CommentForm } from "emdash/ui/comments";
 import Base from "../../layouts/Base.astro";
 import PostCard from "../../components/PostCard.astro";
 import ArticleCode from "../../components/ArticleCode.astro";
+import PostSections from "../../components/PostSections.astro";
 import { getReadingTime } from "../../utils/reading-time";
 import { descriptionFromText } from "../../utils/description";
 import { scaledTo } from "../../utils/image-size";
@@ -24,13 +26,13 @@ import { resolveBlogSiteIdentity } from "../../utils/site-identity";
 const slug = decodeSlug(Astro.params.slug);
 
 if (!slug) {
-	return Astro.redirect("/404");
+	return Astro.rewrite("/404");
 }
 
 const { entry: post, cacheHint } = await getEmDashEntry("posts", slug);
 
 if (!post) {
-	return Astro.redirect("/404");
+	return Astro.rewrite("/404");
 }
 
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
@@ -152,17 +154,17 @@ const publishDate =
 								<div class="bylines">
 									{bylines.map((credit) => (
 										<div class="byline">
-											{credit.byline.avatarMediaId && (
+											{avatarSrc(credit.byline) && (
 												<img
-													src={`/_emdash/api/media/file/${credit.byline.avatarMediaId}`}
+													src={avatarSrc(credit.byline)}
 													alt={credit.byline.displayName}
 													class="byline-avatar"
 												/>
 											)}
 											<div class="byline-info">
-												<span class="byline-name">
+												<a href={bylineHref(credit.byline)} class="byline-name" rel="author">
 													{credit.byline.displayName}
-												</span>
+												</a>
 												{credit.roleLabel && (
 													<span class="byline-role">{credit.roleLabel}</span>
 												)}
@@ -227,7 +229,7 @@ const publishDate =
 										{bylines.map((credit, i) => (
 											<>
 												{i > 0 && ", "}
-												{credit.byline.displayName}
+												<a href={bylineHref(credit.byline)}>{credit.byline.displayName}</a>
 											</>
 										))}
 									</span>
@@ -256,6 +258,8 @@ const publishDate =
 				<div class="article-content">
 					<PortableText value={post.data.content} components={{ type: { code: ArticleCode } }} />
 				</div>
+
+				<PostSections />
 
 				<div class="article-comments">
 					<Comments collection="posts" contentId={post.data.id} threaded />

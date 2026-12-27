@@ -218,58 +218,245 @@
 	],
 	"sections": [
 		{
-			"slug": "newsletter-signup",
-			"title": "Newsletter Signup",
-			"description": "A call-to-action block for newsletter subscriptions",
-			"keywords": ["newsletter", "subscribe", "email", "cta"],
-			"source": "theme",
+			"slug": "about-author",
+			"title": "About the Author",
+			"description": "Shown under every post",
+			"keywords": [
+				"author",
+				"bio"
+			],
 			"content": [
 				{
 					"_type": "block",
+					"_key": "aa1",
 					"style": "h3",
+					"markDefs": [],
 					"children": [
 						{
 							"_type": "span",
-							"text": "Stay in the loop",
-							"_key": "k1"
+							"_key": "aa1s0",
+							"marks": [],
+							"text": "About the author"
 						}
-					],
-					"_key": "k0"
+					]
 				},
 				{
 					"_type": "block",
+					"_key": "aa2",
 					"style": "normal",
+					"markDefs": [
+						{
+							"_type": "link",
+							"_key": "aa2l1",
+							"href": "/pages/about-me"
+						}
+					],
 					"children": [
 						{
 							"_type": "span",
-							"text": "Get notified when new posts are published. No spam, unsubscribe anytime.",
-							"_key": "k3"
+							"_key": "aa2s0",
+							"marks": [],
+							"text": "Jayson Knight is a platform solutions architect with more than 20 years in enterprise software, and has been writing here since 2003. "
+						},
+						{
+							"_type": "span",
+							"_key": "aa2s1",
+							"marks": [
+								"aa2l1"
+							],
+							"text": "More about Jayson"
+						},
+						{
+							"_type": "span",
+							"_key": "aa2s2",
+							"marks": [],
+							"text": "."
 						}
-					],
-					"_key": "k2"
+					]
 				}
-			]
+			],
+			"source": "theme"
 		},
 		{
-			"slug": "about-author",
-			"title": "About the Author",
-			"description": "Brief author bio for use in posts or pages",
-			"keywords": ["author", "bio", "about"],
-			"source": "theme",
+			"slug": "follow-the-blog",
+			"title": "Follow the blog",
+			"description": "Shown under every post",
+			"keywords": [
+				"rss",
+				"subscribe",
+				"follow"
+			],
 			"content": [
 				{
 					"_type": "block",
-					"style": "normal",
+					"_key": "fb1",
+					"style": "h3",
+					"markDefs": [],
 					"children": [
 						{
 							"_type": "span",
-							"text": "A software developer who writes about building things on the web. Based somewhere with good coffee and reliable internet.",
-							"_key": "k1"
+							"_key": "fb1s0",
+							"marks": [],
+							"text": "Stay in the loop"
+						}
+					]
+				},
+				{
+					"_type": "block",
+					"_key": "fb2",
+					"style": "normal",
+					"markDefs": [
+						{
+							"_type": "link",
+							"_key": "fb2l1",
+							"href": "/rss.xml"
+						},
+						{
+							"_type": "link",
+							"_key": "fb2l3",
+							"href": "https://www.linkedin.com/in/jaysonknight"
+						},
+						{
+							"_type": "link",
+							"_key": "fb2l5",
+							"href": "https://github.com/jaypatrick"
 						}
 					],
-					"_key": "k0"
+					"children": [
+						{
+							"_type": "span",
+							"_key": "fb2s0",
+							"marks": [],
+							"text": "Follow new posts with the "
+						},
+						{
+							"_type": "span",
+							"_key": "fb2s1",
+							"marks": [
+								"fb2l1"
+							],
+							"text": "RSS feed"
+						},
+						{
+							"_type": "span",
+							"_key": "fb2s2",
+							"marks": [],
+							"text": ", or find Jayson on "
+						},
+						{
+							"_type": "span",
+							"_key": "fb2s3",
+							"marks": [
+								"fb2l3"
+							],
+							"text": "LinkedIn"
+						},
+						{
+							"_type": "span",
+							"_key": "fb2s4",
+							"marks": [],
+							"text": " and "
+						},
+						{
+							"_type": "span",
+							"_key": "fb2s5",
+							"marks": [
+								"fb2l5"
+							],
+							"text": "GitHub"
+						},
+						{
+							"_type": "span",
+							"_key": "fb2s6",
+							"marks": [],
+							"text": "."
+						}
+					]
 				}
-			]
+			],
+			"source": "theme"
+		},
+		{
+			"slug": "book-a-call",
+			"title": "Book a call",
+			"description": "Call to action for posts about architecture or cloud work",
+			"keywords": [
+				"calendly",
+				"consulting",
+				"contact"
+			],
+			"content": [
+				{
+					"_type": "block",
+					"_key": "bc1",
+					"style": "h3",
+					"markDefs": [],
+					"children": [
+						{
+							"_type": "span",
+							"_key": "bc1s0",
+							"marks": [],
+							"text": "Working on something similar?"
+						}
+					]
+				},
+				{
+					"_type": "block",
+					"_key": "bc2",
+					"style": "normal",
+					"markDefs": [
+						{
+							"_type": "link",
+							"_key": "bc2l0",
+							"href": "https://calendly.com/jaysonknight"
+						}
+					],
+					"children": [
+						{
+							"_type": "span",
+							"_key": "bc2s0",
+							"marks": [
+								"bc2l0"
+							],
+							"text": "Book a call"
+						},
+						{
+							"_type": "span",
+							"_key": "bc2s1",
+							"marks": [],
+							"text": " to talk through your architecture, cloud or platform problem."
+						}
+					]
+				}
+			],
+			"source": "theme"
+		},
+		{
+			"slug": "from-the-archive",
+			"title": "From the archive",
+			"description": "Notice for older posts whose advice or links may be out of date",
+			"keywords": [
+				"archive",
+				"outdated",
+				"notice"
+			],
+			"content": [
+				{
+					"_type": "block",
+					"_key": "fa1",
+					"style": "blockquote",
+					"markDefs": [],
+					"children": [
+						{
+							"_type": "span",
+							"_key": "fa1s0",
+							"marks": [],
+							"text": "This post is from the archive. Products, versions and links mentioned here may have changed since it was written."
+						}
+					]
+				}
+			],
+			"source": "theme"
 		}
 	],
 	"content": {

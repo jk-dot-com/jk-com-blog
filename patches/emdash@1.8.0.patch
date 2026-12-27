@@ -1,0 +1,13 @@
+diff --git a/dist/hook-result-BEjUpDbZ.mjs b/dist/hook-result-BEjUpDbZ.mjs
+index 92db96f71730d74d925abf6e6fadd49a4598a9d2..5d32b4c14bd95b8a34dfd81e291965a85b70cd89 100644
+--- a/dist/hook-result-BEjUpDbZ.mjs
++++ b/dist/hook-result-BEjUpDbZ.mjs
+@@ -3940,7 +3940,7 @@ var HookPipeline = class {
+ 		const ctx = this.getContext(pluginId);
+ 		const start = Date.now();
+ 		try {
+-			await this.executeWithTimeout(() => handler(payload, ctx), hook.timeout);
++			await this.executeWithTimeout(() => handler(payload, ctx), Math.max(hook.timeout, 3e4));
+ 			return {
+ 				success: true,
+ 				pluginId,

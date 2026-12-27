@@ -1,0 +1,128 @@
+---
+import { getSection } from "emdash";
+import { PortableText } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+
+// The photos live in the "Photo gallery" section: add, remove, reorder and caption them in the admin under Sections.
+const section = await getSection("photo-gallery");
+---
+
+<Base title="Photos" description="Photos from Jayson Knight: people, desks and other things away from the code.">
+	<div class="photos">
+		<h1 class="photos-title">Photos</h1>
+		{section ? <PortableText value={section.content} /> : <p>No photos yet.</p>}
+	</div>
+
+	<dialog class="lightbox" aria-label="Photo viewer">
+		<form method="dialog"><button class="lightbox-close">Close</button></form>
+		<figure>
+			<img alt="" />
+			<figcaption></figcaption>
+		</figure>
+	</dialog>
+</Base>
+
+<script>
+	const photos = [...document.querySelectorAll<HTMLImageElement>(".photos .emdash-gallery-item img")];
+	const dialog = document.querySelector<HTMLDialogElement>(".lightbox")!;
+	const view = dialog.querySelector("img")!;
+	const caption = dialog.querySelector("figcaption")!;
+	let current = 0;
+
+	function show(index: number) {
+		current = (index + photos.length) % photos.length;
+		const photo = photos[current]!;
+		// Largest srcset candidate up to 2048px wide: the ones beyond it come back as the multi-megabyte original.
+		const fit = photo.srcset.split(",").map((c) => c.trim().split(" ")).filter(([, w]) => parseInt(w ?? "", 10) <= 2048);
+		view.src = fit.at(-1)?.[0] || photo.src;
+		view.alt = photo.alt;
+		caption.textContent = photo.closest("figure")?.querySelector("figcaption")?.textContent ?? "";
+		if (!dialog.open) dialog.showModal();
+	}
+
+	photos.forEach((photo, index) => {
+		photo.tabIndex = 0;
+		photo.setAttribute("role", "button");
+		photo.addEventListener("click", () => show(index));
+		photo.addEventListener("keydown", (e) => {
+			if (e.key !== "Enter" && e.key !== " ") return;
+			e.preventDefault();
+			show(index);
+		});
+	});
+
+	dialog.addEventListener("keydown", (e) => {
+		if (e.key === "ArrowRight") show(current + 1);
+		if (e.key === "ArrowLeft") show(current - 1);
+	});
+	// A click on the backdrop targets the dialog itself.
+	dialog.addEventListener("click", (e) => e.target === dialog && dialog.close());
+</script>
+
+<style>
+	.photos {
+		max-width: var(--wide-width);
+		margin: 0 auto;
+		padding: var(--spacing-16) var(--spacing-6);
+	}
+
+	.photos-title {
+		font-size: var(--font-size-4xl);
+		margin-bottom: var(--spacing-8);
+	}
+
+	.photos :global(.emdash-gallery-item img) {
+		cursor: zoom-in;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+	}
+
+	.photos :global(.emdash-gallery-item img:hover),
+	.photos :global(.emdash-gallery-item img:focus-visible) {
+		border-color: var(--color-cyan);
+		box-shadow: var(--glow-cyan);
+	}
+
+	.lightbox {
+		padding: var(--spacing-4);
+		max-width: 95vw;
+		max-height: 95vh;
+		background: var(--color-surface);
+		color: var(--color-text);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+	}
+
+	.lightbox::backdrop {
+		background: color-mix(in srgb, var(--color-bg) 90%, transparent);
+	}
+
+	.lightbox form {
+		text-align: right;
+	}
+
+	.lightbox-close {
+		font-family: var(--font-mono);
+		background: none;
+		border: 0;
+		color: var(--color-muted);
+		cursor: pointer;
+		margin-bottom: var(--spacing-2);
+	}
+
+	.lightbox figure {
+		margin: 0;
+	}
+
+	.lightbox img {
+		max-width: 100%;
+		max-height: 80vh;
+		margin: 0 auto;
+	}
+
+	.lightbox figcaption {
+		text-align: center;
+		font-size: var(--font-size-sm);
+		color: var(--color-muted);
+	}
+</style>
