@@ -37,4 +37,22 @@
 	"triggers": {
 		"crons": ["* * * * *"],
 	},
+	// Worker Previews inherit nothing from above. These resources are separate from production.
+	// No EMAIL or AI_SEARCH: preview URLs are public and both would reach production.
+	// Admin setup and sign-in don't work on previews because `siteUrl` pins the production domain.
+	"previews": {
+		"d1_databases": [
+			{
+				"binding": "DB",
+				"database_name": "jk-com-blog-preview",
+				"database_id": "1fd14c7b-4cf8-4024-bc10-4fdac16cd7e5",
+			},
+		],
+		"r2_buckets": [{ "binding": "MEDIA", "bucket_name": "jk-com-blog-preview-media" }],
+		"kv_namespaces": [{ "binding": "SESSION", "id": "a6c71500c4d04e4b8a565e4200f7fe5a" }],
+		"durable_objects": {
+			"bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }],
+		},
+		"worker_loaders": [{ "binding": "LOADER" }],
+	},
 }
