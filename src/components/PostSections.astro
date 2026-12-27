@@ -1,0 +1,31 @@
+---
+import { getSection } from "emdash";
+import { PortableText } from "emdash/ui";
+
+// Shown under every post. Edit the text in the admin under Sections; deleting a section hides its box.
+const sections = (await Promise.all(["about-author", "follow-the-blog"].map((slug) => getSection(slug)))).filter(
+	(section) => section !== null,
+);
+---
+
+{
+	sections.map((section) => (
+		<aside class="post-section" aria-label={section.title}>
+			<PortableText value={section.content} />
+		</aside>
+	))
+}
+
+<style>
+	.post-section {
+		margin-top: var(--spacing-8);
+		padding: var(--spacing-6);
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+	}
+
+	.post-section :global(p) {
+		margin-top: var(--spacing-2);
+	}
+</style>
