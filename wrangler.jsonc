@@ -2,8 +2,21 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "jk-com-blog",
 	"main": "./src/worker.ts",
-	"compatibility_date": "2026-02-24",
+	"compatibility_date": "2026-12-22",
 	"compatibility_flags": ["nodejs_compat"],
+	// Run next to the D1 primary (ORD). Keep D1 read replication off while this is set.
+	"placement": { "region": "azure:northcentralus" },
+	// Readable stack traces in logs, traces and Issues.
+	"upload_source_maps": true,
+	"observability": {
+		// Query strings carry sign-in and preview tokens.
+		"redact_query_string": true,
+		"logs": { "enabled": true, "head_sampling_rate": 1, "invocation_logs": true, "persist": true },
+		"traces": { "enabled": true, "head_sampling_rate": 1, "persist": true },
+		"issues": { "enabled": true },
+	},
+	// Long-term request metrics; see tail/. That Worker must exist before this one deploys.
+	"tail_consumers": [{ "service": "jk-com-blog-tail" }],
 	"d1_databases": [
 		{
 			"binding": "DB",

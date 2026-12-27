@@ -1,0 +1,11 @@
+// Tail Worker for jk-com-blog. Deploy it before the blog: `pnpm wrangler deploy -c tail/wrangler.jsonc`.
+{
+	"$schema": "../node_modules/wrangler/config-schema.json",
+	"name": "jk-com-blog-tail",
+	"main": "./index.js",
+	"compatibility_date": "2026-12-22",
+	"workers_dev": false,
+	"preview_urls": false,
+	"analytics_engine_datasets": [{ "binding": "METRICS", "dataset": "jk_com_blog_requests" }],
+	"observability": { "logs": { "enabled": true }, "issues": { "enabled": true } },
+}
