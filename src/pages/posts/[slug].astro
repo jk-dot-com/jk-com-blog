@@ -1,4 +1,5 @@
 ---
+import { avatarSrc, bylineHref } from "../../utils/byline";
 import {
 	getEmDashEntry,
 	getEmDashCollection,
@@ -152,17 +153,17 @@ const publishDate =
 								<div class="bylines">
 									{bylines.map((credit) => (
 										<div class="byline">
-											{credit.byline.avatarMediaId && (
+											{avatarSrc(credit.byline) && (
 												<img
-													src={`/_emdash/api/media/file/${credit.byline.avatarMediaId}`}
+													src={avatarSrc(credit.byline)}
 													alt={credit.byline.displayName}
 													class="byline-avatar"
 												/>
 											)}
 											<div class="byline-info">
-												<span class="byline-name">
+												<a href={bylineHref(credit.byline)} class="byline-name" rel="author">
 													{credit.byline.displayName}
-												</span>
+												</a>
 												{credit.roleLabel && (
 													<span class="byline-role">{credit.roleLabel}</span>
 												)}
@@ -227,7 +228,7 @@ const publishDate =
 										{bylines.map((credit, i) => (
 											<>
 												{i > 0 && ", "}
-												{credit.byline.displayName}
+												<a href={bylineHref(credit.byline)}>{credit.byline.displayName}</a>
 											</>
 										))}
 									</span>

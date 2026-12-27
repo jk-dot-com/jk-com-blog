@@ -1,4 +1,5 @@
 ---
+import { avatarSrc, bylineHref } from "../utils/byline";
 import {
 	getEmDashCollection,
 	getTermsForEntries,
@@ -100,16 +101,16 @@ function formatDate(date: Date | null | undefined) {
 													<>
 														{index > 0 && <span class="byline-sep">,</span>}
 														<span class="featured-byline">
-															{credit.byline.avatarMediaId && (
+															{avatarSrc(credit.byline) && (
 																<img
-																	src={`/_emdash/api/media/file/${credit.byline.avatarMediaId}`}
+																	src={avatarSrc(credit.byline)}
 																	alt={credit.byline.displayName}
 																	class="featured-byline-avatar"
 																/>
 															)}
-															<span class="featured-byline-name">
+															<a href={bylineHref(credit.byline)} class="featured-byline-name">
 																{credit.byline.displayName}
-															</span>
+															</a>
 														</span>
 													</>
 												))}
