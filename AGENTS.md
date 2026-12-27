@@ -54,6 +54,12 @@ This template ships with `.mcp.json`, `.cursor/mcp.json`, and `.vscode/mcp.json`
 - Code blocks are `{_type:"code", code, language?, filename?}`; images are `{provider,id,src,alt}` with src `/_emdash/api/media/file/<storage_key>`.
 - WordPress import flattened some posts (stray CSS/script text, whole articles in one paragraph, code newlines lost). Check for blocks over 3000 chars before trusting imported content.
 
+## Performance and observability
+
+- Public routes are served from Workers Cache (`routeRules` in `astro.config.mjs`, `maxAge` 1h, `swr` 1d). A new public route needs its own rule or it is `no-store`. Publishing and menu, settings, widget and taxonomy edits purge by tag; byline edits show up after expiry or a manual purge (admin Settings > Cache, tag `all`). Every deploy starts with an empty cache.
+- The Worker is placed next to the D1 primary (`placement.region`). Don't also enable D1 read replication.
+- `tail/` is a separate Worker (`jk-com-blog-tail`) that writes per-invocation metrics to Analytics Engine dataset `jk_com_blog_requests`. Deploy it with `pnpm wrangler deploy -c tail/wrangler.jsonc` (Workers Builds does not); test with `node tail/test.mjs`. Cache hits don't run the blog Worker, so they appear in zone analytics only.
+
 ## Redirects
 
 - EmDash redirect rules (admin **Redirects**, REST `/_emdash/api/redirects`) apply only **exact** rules to paths ending in a file extension (since EmDash 1.6.0); named and catch-all patterns don't match file requests, and file requests aren't logged as 404s. Old Community Server URLs (`/blog/archive/...`, `/jayson/archive/...`) are static rules in `public/_redirects` (limit 2,000 static rules; format `<source> <destination> 301`). Add new extension-path redirects there.
