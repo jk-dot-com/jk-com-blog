@@ -3,7 +3,7 @@ import { defineMiddleware } from "astro:middleware";
 // Report-only: violations are logged by /csp-report and nothing is blocked.
 const CSP = [
 	"default-src 'self'",
-	"script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
+	"script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://challenges.cloudflare.com",
 	"style-src 'self' 'unsafe-inline'",
 	"img-src 'self' data: https:",
 	"font-src 'self'",
