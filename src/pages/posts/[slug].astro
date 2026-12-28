@@ -272,7 +272,9 @@ const publishDate =
 
 				<div class="article-comments">
 					<Comments collection="posts" contentId={post.data.id} threaded />
-					{!commentsClosed && <CommentForm collection="posts" contentId={post.data.id} />}
+					{!commentsClosed && <CommentForm collection="posts" contentId={post.data.id} turnstileSiteKey="0x4AAAAAAHFIpothb63EgQej" />}
+					{/* The form hardcodes data-theme="auto"; the site is dark only. */}
+					<script is:inline>document.querySelector(".cf-turnstile")?.setAttribute("data-theme", "dark");</script>
 				</div>
 			</div>
 
