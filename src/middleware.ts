@@ -16,9 +16,16 @@ const CSP = [
 	"report-uri /csp-report",
 ].join("; ");
 
-export const onRequest = defineMiddleware(async ({ url }, next) => {
+export const onRequest = defineMiddleware(async ({ url, request, cache }, next) => {
 	const response = await next();
 	const { pathname } = url;
+
+	// EmDash (1.8) doesn't purge cached pages when a Section changes, and /photos and posts render Sections.
+	if (pathname.startsWith("/_emdash/api/sections") && !["GET", "HEAD"].includes(request.method) && response.ok && cache.enabled) {
+		// A failed purge must not fail the save; the page then updates when maxAge expires.
+		await cache.invalidate({ tags: ["sections"] }).catch((error) => console.error("[cache] sections purge failed:", error));
+	}
+
 	const type = response.headers.get("content-type") ?? "";
 	if (pathname.startsWith("/_emdash") || response.status !== 200) return response;
 

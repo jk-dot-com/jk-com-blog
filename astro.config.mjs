@@ -28,6 +28,8 @@ const cached = {
 		"emdash:widget-area:footer",
 		"emdash:taxonomy:category",
 		"emdash:taxonomy:tag",
+		// Purged by src/middleware.ts.
+		"sections",
 		"all",
 	],
 };
