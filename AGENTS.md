@@ -58,7 +58,7 @@ This template ships with `.mcp.json`, `.cursor/mcp.json`, and `.vscode/mcp.json`
 
 - Public routes are served from Workers Cache (`routeRules` in `astro.config.mjs`, `maxAge` 1h, `swr` 1d). A new public route needs its own rule or it is `no-store`. Publishing and menu, settings, widget and taxonomy edits purge by tag; byline edits show up after expiry or a manual purge (admin Settings > Cache, tag `all`). Every deploy starts with an empty cache.
 - The Worker is placed next to the D1 primary (`placement.region`). Don't also enable D1 read replication.
-- `tail/` is a separate Worker (`jk-com-blog-tail`) that writes per-invocation metrics to Analytics Engine dataset `jk_com_blog_requests`. Deploy it with `pnpm wrangler deploy -c tail/wrangler.jsonc` (Workers Builds does not); test with `node tail/test.mjs`. Cache hits don't run the blog Worker, so they appear in zone analytics only.
+- `tail/` is a separate Worker (`jk-com-blog-tail`) that writes per-invocation metrics to Analytics Engine dataset `jk_com_blog_requests`, for the blog and the main site (`jk-dot-com`); `blob8` is the Worker name. Deploy it with `pnpm wrangler deploy -c tail/wrangler.jsonc` (Workers Builds does not); test with `node tail/test.mjs`. Cache hits don't run the blog Worker, so they appear in zone analytics only.
 
 ## Redirects
 

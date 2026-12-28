@@ -8,4 +8,5 @@ assert.deepEqual(hit.doubles, [200, 3, 9, 0]);
 
 const cron = dataPoint({ outcome: "exceededCpu", exceptions: [{ name: "Error" }], event: { cron: "* * * * *" } });
 assert.deepEqual([cron.indexes[0], cron.blobs[5], cron.doubles[3]], ["cron", "Error", 1]);
+assert.equal(dataPoint({ outcome: "ok", scriptName: "jk-dot-com" }).blobs[7], "jk-dot-com");
 console.log("tail: ok");
