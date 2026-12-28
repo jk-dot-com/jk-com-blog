@@ -7,6 +7,7 @@ import {
 	getSeoMeta,
 	decodeSlug,
 	getSiteSettings,
+	getCollectionInfo,
 } from "emdash";
 import {
 	Image,
@@ -17,6 +18,7 @@ import { Comments, CommentForm } from "emdash/ui/comments";
 import Base from "../../layouts/Base.astro";
 import PostCard from "../../components/PostCard.astro";
 import ArticleCode from "../../components/ArticleCode.astro";
+import DemotedHeading from "../../components/DemotedHeading.astro";
 import PostSections from "../../components/PostSections.astro";
 import { getReadingTime } from "../../utils/reading-time";
 import { descriptionFromText } from "../../utils/description";
@@ -36,6 +38,13 @@ if (!post) {
 }
 
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+// EmDash's form renders even when the server will refuse the comment as closed, so hide it here.
+const closedAfterDays = (await getCollectionInfo("posts"))?.commentsClosedAfterDays ?? 0;
+const commentsClosed =
+	closedAfterDays > 0 &&
+	!!post?.data.publishedAt &&
+	Date.now() > post.data.publishedAt.getTime() + closedAfterDays * 864e5;
 
 // Get featured image URL for OG fallback
 // The image may have src (external) or meta.storageKey (local)
@@ -256,14 +265,14 @@ const publishDate =
 				</header>
 
 				<div class="article-content">
-					<PortableText value={post.data.content} components={{ type: { code: ArticleCode } }} />
+					<PortableText value={post.data.content} components={{ type: { code: ArticleCode }, block: { h1: DemotedHeading } }} />
 				</div>
 
 				<PostSections />
 
 				<div class="article-comments">
 					<Comments collection="posts" contentId={post.data.id} threaded />
-					<CommentForm collection="posts" contentId={post.data.id} />
+					{!commentsClosed && <CommentForm collection="posts" contentId={post.data.id} />}
 				</div>
 			</div>
 
