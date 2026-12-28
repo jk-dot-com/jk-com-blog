@@ -47,6 +47,46 @@ Maintenance, any time:
 | `smoke.js`                | A 20-odd point check of the live site (pages, pagination, redirects, sitemaps, feed).                                        |
 | `find-images.js`, `recover-more.js`, `recover-upload.js` | Hunt for images that were never recovered, then upload them (`node recover-upload.js [file]`).        |
 
+## Old reader comments
+
+`comments.js` turns the comments on the archived pages into SQL for EmDash's `_emdash_comments` table. It only writes
+local files; it has no option to write to a database.
+
+1. Download `wayback-raw-snapshots.zip` from the R2 bucket `jk-blog-wayback-archive`, unzip it somewhere outside the
+   repo, and copy its `wb/` and `wb3/` folders into `data/comments/raw/`. The pages are untrusted: never run anything
+   from those folders.
+2. Run `node comments.js`. It checks each trackback against its live source and the Wayback Machine, which can take a
+   long time. It writes `rows.json`, `comments.sql` and `report.md` to `data/comments/` (all gitignored). It refuses to
+   replace an existing `comments.sql` unless given `--force`.
+3. Review `report.md`.
+4. Apply, from the repo root, only after the report is approved:
+   `npx wrangler d1 execute <database name from wrangler.jsonc> --remote --file=scripts/wayback/data/comments/comments.sql`.
+   The statements are `INSERT OR IGNORE`, so running the same file twice adds nothing (it does restore rows deleted in
+   the admin).
+5. Undo (the id prefix also catches imported rows whose metadata was changed in the admin):
+   `DELETE FROM _emdash_comments WHERE json_extract(moderation_metadata,'$.source')='wayback' OR id LIKE 'wb\_%' ESCAPE '\';`
+
+Only the earliest of each of these is imported: trackbacks with the same verified URL on a post, and a comment
+submitted twice (same post, author and text, under 30 minutes apart).
+
+A post recovered twice (`slug` and `slug-N` with the same title and body text) gets all its comments on `slug`; the
+report lists those pairs. It also lists, for hand review, rows with tag-like text, rows with 3 or more links, and
+comments dated before their post.
+
+Email addresses (obfuscated ones included) and phone numbers are replaced with `[email removed]` and `[phone removed]`
+in `rows.json`, `comments.sql` and `report.md`; a trackback URL holding one loses its query, or the row. The rules are
+patterns, so skim the rows before applying. The raw pages, `trackback-cache.json`, `blocked-live.json` and any run log
+are **not** redacted: keep them local.
+
+Rules to keep:
+
+- **After a live import, keep `rows.json` and `comments.sql` frozen.** Ids of comments with no source id depend on the
+  inputs and the parser, so a regenerated file can insert them a second time. Re-import only after running the undo
+  `DELETE`, which loses any admin moderation of those rows.
+- Trackback results are cached in `data/comments/trackback-cache.json`. **Delete it after changing the link rules** in
+  `trackbacks.js`, and delete `blocked-live.json` with it (the sources the fetcher refused to contact, which the report
+  counts; a local DNS blocker can cause these). `lookup-failed` results are not cached, so a rerun retries them.
+
 ## Gotchas
 
 - **Cloudflare's WAF** returns a 403 page for a content write whose body mentions ASP.NET paths ("DotNetNuke - File
