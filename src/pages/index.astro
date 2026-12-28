@@ -124,7 +124,7 @@ function formatDate(date: Date | null | undefined) {
 										</>
 									)}
 									{formatDate(featuredPost.data.publishedAt) && (
-										<time>{formatDate(featuredPost.data.publishedAt)}</time>
+										<time datetime={featuredPost.data.publishedAt?.toISOString()}>{formatDate(featuredPost.data.publishedAt)}</time>
 									)}
 									<span class="meta-dot" />
 									<span>
