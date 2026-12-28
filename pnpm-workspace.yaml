@@ -15,3 +15,8 @@ minimumReleaseAgeExclude:
 blockExoticSubdeps: true
 patchedDependencies:
   emdash@1.8.0: patches/emdash@1.8.0.patch
+# Advisory fixes for transitive deps; drop each once its parent requires it.
+overrides:
+  css-what@<8.1.0: ^8.1.0
+  domutils@<4.0.3: ^4.0.3
+  parse5@>=7.0.0 <8.1.1: ^8.1.1
