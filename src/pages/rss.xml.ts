@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { getEmDashCollection, getSiteSettings } from "emdash";
 
+import { feedHtml } from "../utils/feed-html";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 
 export const GET: APIRoute = async ({ site, url }) => {
@@ -27,13 +28,14 @@ export const GET: APIRoute = async ({ site, url }) => {
       <guid isPermaLink="true">${postUrl}</guid>
       <pubDate>${pubDate}</pubDate>
       <description>${description}</description>
+      <content:encoded>${escapeXml(feedHtml(post.data.content, siteUrl))}</content:encoded>
     </item>`;
 		})
 		.filter(Boolean)
 		.join("\n");
 
 	const rss = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>${escapeXml(siteTitle)}</title>
     <description>${escapeXml(siteTagline)}</description>
@@ -62,7 +64,8 @@ const XML_ESCAPE_PATTERNS = [
 ] as const;
 
 function escapeXml(str: string): string {
-	let result = str;
+	// XML 1.0 forbids most control characters, and one would break the whole feed.
+	let result = str.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, "");
 	for (const [pattern, replacement] of XML_ESCAPE_PATTERNS) {
 		result = result.replace(pattern, replacement);
 	}
