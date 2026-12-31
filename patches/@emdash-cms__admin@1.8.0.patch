@@ -1,0 +1,20 @@
+diff --git a/dist/App-CzCTTtxf.js b/dist/App-CzCTTtxf.js
+index cd32cd318d2b3bbe2232455e7d0d2e6031f43e2c..6709ae43d516081a95f42483ce3e5ccfe15ddf74 100644
+--- a/dist/App-CzCTTtxf.js
++++ b/dist/App-CzCTTtxf.js
+@@ -105765,10 +105765,14 @@ function PluginPage() {
+ 	const { _splat } = useParams$1({ from: "/_admin/plugins/$pluginId/$" });
+ 	const pagePath = "/" + (_splat || "");
+ 	const PluginComponent = usePluginPage(pluginId, pagePath);
++	const manifest = useManifest();
+ 	if (PluginComponent) return /* @__PURE__ */ jsx(PluginComponent, {});
++	if (!manifest) return null;
++	// The plugin manager links to "/", which Block Kit plugins don't declare: open their first page.
++	const declared = (manifest.plugins[pluginId]?.adminPages ?? []).map((p) => normalizePluginPagePath(p.path));
+ 	return /* @__PURE__ */ jsx(SandboxedPluginPage, {
+ 		pluginId,
+-		page: pagePath
++		page: pagePath === "/" && !declared.includes("/") ? declared[0] ?? pagePath : pagePath
+ 	});
+ }
+ const notFoundRoute = createRoute({
