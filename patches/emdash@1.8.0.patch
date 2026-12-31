@@ -1,3 +1,37 @@
+diff --git a/dist/astro/routes/api/admin/plugins/_id_/settings.mjs b/dist/astro/routes/api/admin/plugins/_id_/settings.mjs
+index cb9a4996ff2176f5dc07b88bca7acaf94eade3bf..187682de1c0a33b2ce6151629f6aab250caad629 100644
+--- a/dist/astro/routes/api/admin/plugins/_id_/settings.mjs
++++ b/dist/astro/routes/api/admin/plugins/_id_/settings.mjs
+@@ -14,7 +14,13 @@ const GET = async ({ params, locals }) => {
+ 	const denied = requirePerm(user, "plugins:manage");
+ 	if (denied) return denied;
+ 	if (!id) return apiError("INVALID_REQUEST", "Plugin ID required", 400);
+-	const schema = getPluginSettingsSchema(emdash.configuredPlugins, emdash.sandboxedPluginEntries, id) ?? emdash.getRuntimePluginSettingsSchema(id);
++	// A warm isolate may predate a registry install made in another one: sync before giving up.
++	const resolveSchema = () => getPluginSettingsSchema(emdash.configuredPlugins, emdash.sandboxedPluginEntries, id) ?? emdash.getRuntimePluginSettingsSchema(id);
++	let schema = resolveSchema();
++	if (schema === null) {
++		await emdash.syncRegistryPlugins();
++		schema = resolveSchema();
++	}
+ 	if (schema === null) return apiError("NOT_FOUND", `Plugin not found: ${id}`, 404);
+ 	return unwrapResult(await handlePluginSettingsGet(emdash.db, id, schema));
+ };
+@@ -25,7 +31,13 @@ const PUT = async ({ params, request, locals }) => {
+ 	const denied = requirePerm(user, "plugins:manage");
+ 	if (denied) return denied;
+ 	if (!id) return apiError("INVALID_REQUEST", "Plugin ID required", 400);
+-	const schema = getPluginSettingsSchema(emdash.configuredPlugins, emdash.sandboxedPluginEntries, id) ?? emdash.getRuntimePluginSettingsSchema(id);
++	// A warm isolate may predate a registry install made in another one: sync before giving up.
++	const resolveSchema = () => getPluginSettingsSchema(emdash.configuredPlugins, emdash.sandboxedPluginEntries, id) ?? emdash.getRuntimePluginSettingsSchema(id);
++	let schema = resolveSchema();
++	if (schema === null) {
++		await emdash.syncRegistryPlugins();
++		schema = resolveSchema();
++	}
+ 	if (schema === null) return apiError("NOT_FOUND", `Plugin not found: ${id}`, 404);
+ 	const body = await parseBody(request, updateBody);
+ 	if (isParseError(body)) return body;
 diff --git a/dist/hook-result-BEjUpDbZ.mjs b/dist/hook-result-BEjUpDbZ.mjs
 index 92db96f71730d74d925abf6e6fadd49a4598a9d2..5d32b4c14bd95b8a34dfd81e291965a85b70cd89 100644
 --- a/dist/hook-result-BEjUpDbZ.mjs
