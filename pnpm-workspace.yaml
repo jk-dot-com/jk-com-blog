@@ -14,6 +14,7 @@ minimumReleaseAgeExclude:
   - "@emdash-cms/*"
 blockExoticSubdeps: true
 patchedDependencies:
+  '@emdash-cms/admin@1.8.0': patches/@emdash-cms__admin@1.8.0.patch
   emdash@1.8.0: patches/emdash@1.8.0.patch
 # Advisory fixes for transitive deps; drop each once its parent requires it.
 overrides:
